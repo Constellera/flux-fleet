@@ -81,7 +81,34 @@ spec:
               app.kubernetes.io/name: traefik
           podMetricsEndpoints:
             - port: metrics
+        - name: flux-controllers
+          namespaceSelector:
+            matchNames:
+              - flux-system
+          selector:
+            matchLabels:
+              app.kubernetes.io/part-of: flux
+          podMetricsEndpoints:
+            - port: http-prom
+      additionalServiceMonitors:
+        # state of every Flux resource (flux_resource_info)
+        - name: flux-operator
+          namespaceSelector:
+            matchNames:
+              - flux-system
+          selector:
+            matchLabels:
+              app.kubernetes.io/name: flux-operator
+          endpoints:
+            - targetPort: 8080
+              path: /metrics
     grafana:
+      additionalDataSources:
+        - name: Loki
+          uid: loki
+          type: loki
+          access: proxy
+          url: http://loki.monitoring.svc:3100
       route:
         main:
           enabled: true
