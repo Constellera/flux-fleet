@@ -1,2 +1,12 @@
+# MacOS
+.DS_store
+
+# Devcontainer
+.devcontainer
+
+# Superpowers
+docs/superpowers
+docs/progress-report.md
+
 # GitHub actions binaries
 bin/

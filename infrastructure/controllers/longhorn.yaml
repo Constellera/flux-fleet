@@ -42,10 +42,13 @@ spec:
     persistence:
       createStorageClass: true
       defaultClass: true
-      defaultClassReplicaCount: 3
+      defaultClassReplicaCount: 2
+      defaultDataLocality: best-effort
+      replicaAutoBalance: true
       #defaultNodeSelector: for later cloud/home split  
       #  enable: true
       #  selector: "cloud"
     defaultSettings:
-      createDefaultDiskLabeledNodes: true
+      # would require node.longhorn.io/create-default-disk=true on nodes with disks and replicas
+      #createDefaultDiskLabeledNodes: true
       deletingConfirmationFlag: false
